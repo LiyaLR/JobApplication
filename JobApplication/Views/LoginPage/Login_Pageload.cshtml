@@ -1,0 +1,158 @@
+﻿@model JobApplicationProject.Models.LoginClass
+@{
+    ViewBag.Title = "Login_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background: #f3f6fc;
+        font-family: Arial, sans-serif;
+    }
+
+    .login-wrapper {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-icon {
+        width: 65px;
+        height: 65px;
+        background: #e8efff;
+        color: #3156a3;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 28px;
+        margin: 0 auto 15px;
+    }
+
+    .login-header h2 {
+        color: #25345c;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .login-header p {
+        color: #888;
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            display: block;
+            color: #444;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+    .login-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #dce2ed;
+        border-radius: 8px;
+        outline: none;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+        .login-input:focus {
+            border-color: #3156a3;
+            box-shadow: 0 0 0 3px rgba(49,86,163,0.1);
+        }
+
+    .login-btn {
+        width: 100%;
+        padding: 13px;
+        background: #3156a3;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 8px;
+    }
+
+        .login-btn:hover {
+            background: #243f7c;
+        }
+
+    .validation-message {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .login-message {
+        color: #dc3545;
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <div class="login-header">
+            <div class="login-icon">
+                &#128274;
+            </div>
+            <h2>Welcome Back!</h2>
+            <p>Login to continue to your account</p>
+        </div>
+
+        @using (Html.BeginForm("Login_Click", "LoginPage", FormMethod.Post))
+        {
+<div class="form-group">
+    <label>Username</label>
+    @Html.TextBoxFor(m => m.username, new
+    {
+        @class = "login-input",
+        placeholder = "Enter your username"
+    })
+    @Html.ValidationMessageFor(m => m.username,
+        "", new { @class = "validation-message" })
+</div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    @Html.PasswordFor(m => m.password, new
+                    {
+                        @class = "login-input",
+                        placeholder = "Enter your password"
+                    })
+                    @Html.ValidationMessageFor(m => m.password,
+                        "", new { @class = "validation-message" })
+                </div>
+
+                                <button type="submit" class="login-btn">
+                                    Login
+                                </button>
+
+                                                <div class="login-message">
+                                                    @Html.DisplayFor(m => m.msg)
+                                                </div>}
+    </div>
+</div>

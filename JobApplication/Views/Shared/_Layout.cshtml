@@ -1,0 +1,279 @@
+﻿@*<!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>@ViewBag.Title - My ASP.NET Application</title>
+        @Styles.Render("~/Content/css")
+        @Scripts.Render("~/bundles/modernizr")
+    </head>
+    <body>
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    @Html.ActionLink("Application name", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+                </div>
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                        <li>@Html.ActionLink("Home", "Index", "Home")</li>
+                        <li>@Html.ActionLink("About", "About", "Home")</li>
+                        <li>@Html.ActionLink("Contact", "Contact", "Home")</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container body-content">
+            @RenderBody()
+            <hr />
+            <footer>
+                <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+            </footer>
+        </div>
+
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/bootstrap")
+        @RenderSection("scripts", required: false)
+    </body>
+    </html>*@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - NexHire</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f7fc;
+            padding-top: 75px;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .job-navbar {
+            background: #ffffff;
+            border: none;
+            border-bottom: 1px solid #e5eaf2;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            min-height: 75px;
+        }
+
+            .job-navbar .navbar-brand {
+                color: #2563eb;
+                font-size: 26px;
+                font-weight: 700;
+                padding-top: 26px;
+            }
+
+                .job-navbar .navbar-brand:hover {
+                    color: #1d4ed8;
+                }
+
+            .job-navbar .navbar-nav > li > a {
+                color: #334155;
+                font-size: 15px;
+                font-weight: 600;
+                padding: 27px 17px;
+            }
+
+                .job-navbar .navbar-nav > li > a:hover {
+                    color: #2563eb;
+                    background: transparent;
+                }
+
+            .job-navbar .navbar-toggle {
+                margin-top: 20px;
+                border-color: #cbd5e1;
+            }
+
+                .job-navbar .navbar-toggle .icon-bar {
+                    background-color: #2563eb;
+                }
+
+            .job-navbar .register-link {
+                background: #2563eb;
+                color: #ffffff !important;
+                border-radius: 6px;
+                padding: 10px 20px !important;
+                margin-top: 16px;
+                margin-left: 8px;
+            }
+
+                .job-navbar .register-link:hover {
+                    background: #1d4ed8 !important;
+                }
+
+        /* Main Content */
+        .body-content {
+            min-height: 75vh;
+            padding-top: 25px;
+            padding-bottom: 40px;
+        }
+
+        /* Footer */
+        .job-footer {
+            background: #172554;
+            color: #ffffff;
+            padding: 35px 0 20px;
+            margin-top: 30px;
+        }
+
+        .footer-brand {
+            color: #ffffff;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .job-footer p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334477;
+            padding-top: 18px;
+            margin-top: 25px;
+            text-align: center;
+            color: #cbd5e1;
+        }
+
+        @@media (max-width: 767px) {
+            .job-navbar .navbar-nav > li > a {
+                padding: 12px 15px;
+            }
+
+            .job-navbar .register-link {
+                margin: 5px 15px 12px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-default navbar-fixed-top job-navbar">
+        <div class="container">
+
+            <div class="navbar-header">
+
+                <button type="button" class="navbar-toggle"
+                        data-toggle="collapse"
+                        data-target="#jobNavbar">
+
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+
+                </button>
+
+                @Html.ActionLink("NexHire", "Index", "Home",
+                    new { area = "" },
+                    new { @class = "navbar-brand" })
+
+            </div>
+
+            <div class="collapse navbar-collapse" id="jobNavbar">
+
+                <ul class="nav navbar-nav navbar-right">
+
+                    <li>
+                        @Html.ActionLink("Home", "Index", "Home")
+                    </li>
+
+                    <li>
+                        @Html.ActionLink("Find Jobs", "UserHome", "LoginPage")
+                    </li>
+
+                    <li>
+                        @Html.ActionLink("Companies", "Index", "Company")
+                    </li>
+
+                    <li>
+                        @Html.ActionLink("Login", "Login_Pageload", "LoginPage")
+                    </li>
+
+                    <li>
+                        @Html.ActionLink("Register", "Seeker_Insertpageload",
+                            "Jobseeker", null,
+                            new { @class = "register-link" })
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Page Content -->
+    <div class="container body-content">
+
+        @RenderBody()
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="job-footer">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="footer-brand">JobPortal</div>
+
+                    <p>
+                        Find the right opportunities and connect
+                        with companies to build your future.
+                    </p>
+                </div>
+
+                <div class="col-md-3">
+                    <h4>Quick Links</h4>
+                    <p>@Html.ActionLink("Home", "Index", "Home")</p>
+                    <p>@Html.ActionLink("Find Jobs", "Index", "Jobs")</p>
+                    <p>@Html.ActionLink("Login", "Login_Pageload", "LoginPage")</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h4>For Candidates</h4>
+                    <p>@Html.ActionLink("Register", "Seeker_Insertpageload", "Jobseeker")</p>
+                    <p>Explore Opportunities</p>
+                    <p>Build Your Career</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                &copy; @DateTime.Now.Year NexHire. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+

@@ -1,0 +1,125 @@
+﻿@model JobApplicationProject.Models.CompanyClass
+
+
+
+@{ ViewBag.Title = "Company Dashboard";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .company-dashboard {
+        padding: 25px 0;
+    }
+
+    .welcome-section {
+        background: linear-gradient(120deg, #1e40af, #3b82f6);
+        color: white;
+        padding: 35px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+        .welcome-section h2 {
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .welcome-section p {
+            color: #e0eaff;
+            font-size: 15px;
+        }
+
+    .dashboard-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        margin-bottom: 20px;
+        min-height: 150px;
+    }
+
+        .dashboard-card h3 {
+            color: #1e293b;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .dashboard-card p {
+            color: #64748b;
+        }
+
+    .post-job-btn {
+        background: #2563eb;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 6px;
+        font-weight: bold;
+        display: inline-block;
+        text-decoration: none;
+        margin-top: 15px;
+    }
+
+        .post-job-btn:hover {
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+        }
+
+    .dashboard-title {
+        color: #1e293b;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="company-dashboard">
+
+    <div class="welcome-section">
+        <h2>Welcome to Your Company Dashboard!</h2>
+        <p>Manage your job openings and connect with talented candidates.</p>
+
+        @Html.ActionLink(" + Post a Job",
+            "AddJob_Pageload",
+            "Company",
+            null,
+            new { @class = "post-job-btn" })
+    </div>
+
+    <h3 class="dashboard-title">Quick Overview</h3>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h3>Post Jobs</h3>
+                <p>Create and publish new job vacancies.</p>
+
+                @Html.ActionLink("Add New Job →",
+                    "AddJob_Pageload", "Company")
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h3>Manage Jobs</h3>
+                <p>View and manage your posted job openings.</p>
+
+                @Html.ActionLink("View Jobs →",
+                    "MyJobs", "Company")
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h3>Applications</h3>
+                <p>Check applications received from job seekers.</p>
+
+                @Html.ActionLink("View Applications →",
+                    "Applications", "Company")
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+

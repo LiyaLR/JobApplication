@@ -1,0 +1,260 @@
+﻿@model IEnumerable<JobApplicationProject.Models.JobDisplay>
+@{ ViewBag.Title = "Find Jobs";
+    Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .jobs-container {
+        background: #f5f7fb;
+        padding: 35px;
+        min-height: 100vh;
+    }
+
+    .jobs-heading {
+        margin-bottom: 30px;
+    }
+
+        .jobs-heading h2 {
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .jobs-heading p {
+            color: #64748b;
+        }
+
+    .job-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+
+        .job-card:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transform: translateY(-3px);
+        }
+
+    .job-title {
+        color: #1d4ed8;
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .job-info {
+        color: #64748b;
+        margin: 12px 0;
+        line-height: 2;
+    }
+
+    .job-salary {
+        color: #15803d;
+        font-weight: 600;
+    }
+
+    .job-type {
+        display: inline-block;
+        background: #eff6ff;
+        color: #2563eb;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .apply-btn {
+        background: #2563eb;
+        color: white;
+        border-radius: 6px;
+        padding: 9px 22px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .apply-btn:hover {
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+        }
+
+
+.search-panel {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.search-header h3 {
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.search-header p {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+.search-fields {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    align-items: end;
+}
+
+.search-field label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.search-input {
+    width: 100%;
+    height: 45px;
+    padding: 10px 12px;
+    border: 1px solid #dbe1ea;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #334155;
+}
+
+.search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+}
+
+.search-button button {
+    width: 100%;
+    height: 45px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-button button:hover {
+    background: #1d4ed8;
+}
+
+ @@media (max-width: 900px) {
+    .search-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@@media (max-width: 550px) {
+    .search-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<div class="jobs-container">
+
+
+    <div class="search-panel">
+
+        <div class="search-header">
+            <h3>Search for your dream job</h3>
+            <p>Find opportunities that match your skills and preferences.</p>
+        </div>
+
+        @using (Html.BeginForm("searchjob_click", "JobSearch", FormMethod.Post))
+        {
+<div class="search-fields">
+
+    <div class="search-field">
+        <label>Salary</label>
+        @Html.TextBox("Salary", null,
+                      new { @class = "search-input", placeholder = "e.g. 20000" })
+    </div>
+
+    <div class="search-field">
+        <label>Experience</label>
+        @Html.TextBox("Experience", null,
+                      new { @class = "search-input", placeholder = "e.g. Fresher" })
+    </div>
+
+    <div class="search-field">
+        <label>Job Type</label>
+        @Html.DropDownList("Job_type",
+                      new SelectList(new[]
+                      {
+                        "Full-Time",
+                        "Part-Time",
+                        "Internship",
+                        "Contract",
+                        "Freelance"
+                                      }),
+                      "Select Job Type",
+                      new { @class = "search-input" })
+    </div>
+
+    <div class="search-button">
+        <button type="submit">
+            <span>⌕</span> Search Jobs
+        </button>
+    </div>
+
+</div>}
+
+    </div>
+
+
+
+
+    <hr />
+
+    <h2>Available Jobs</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+<div class="job-card">
+
+    <span class="job-type">@item.Job_type</span>
+
+    <h3 class="job-title">@item.Jobtitle</h3>
+
+    <div class="job-info">
+        <span>🎓 @item.Qualification</span><br />
+        <span>💼 @item.Experience</span><br />
+        <span>💰 <span class="job-salary">@item.Salary</span></span><br />
+        <span>📅 Last Date: @item.Last_date</span>
+    </div>
+
+    <p>@item.Description</p>
+
+    <hr />
+
+    @Html.ActionLink(
+                "Apply Now",
+                "ApplicationJob_load",
+                "ApplyJob",
+                new { id = item.Job_id },
+                new { @class = "apply-btn" }
+            )
+
+</div> }
+}
+else
+{
+<p>No jobs found.</p>}
+    @if (TempData["SuccessMessage"] != null)
+    {
+<script>
+        alert('@TempData["SuccessMessage"]');
+</script>}
+</div>
+
+

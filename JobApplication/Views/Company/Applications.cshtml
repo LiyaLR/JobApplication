@@ -1,0 +1,285 @@
+﻿@model IEnumerable<JobApplicationProject.vw_CompanyApplications_Result>
+@{
+    ViewBag.Title = "Applications";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    body {
+        background: #f5f7fb;
+    }
+
+    .applications-container {
+        padding: 35px;
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+        .page-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+    .application-count {
+        background: white;
+        padding: 18px 22px;
+        border-radius: 12px;
+        border: 1px solid #e5eaf2;
+        margin-bottom: 25px;
+        display: inline-block;
+    }
+
+        .application-count h3 {
+            color: #2563eb;
+            font-size: 26px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .application-count span {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+    .application-card {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .applicant-name {
+        font-size: 19px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .job-title {
+        color: #2563eb;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .applicant-info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 22px;
+    }
+
+    .info-label {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 13px;
+        border-radius: 20px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .resume-btn {
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        padding: 9px 16px;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 13px;
+        margin-top: 20px;
+    }
+
+        .resume-btn:hover {
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+        }
+
+    .empty-state {
+        background: white;
+        padding: 55px 20px;
+        border-radius: 14px;
+        text-align: center;
+        border: 1px solid #e5eaf2;
+    }
+
+        .empty-state h4 {
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .empty-state p {
+            color: #94a3b8;
+        }
+
+    @@media(max-width: 768px) {
+        .applications-container {
+            padding: 18px;
+        }
+
+        .applicant-info {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+<div class="applications-container">
+
+    <div class="page-header">
+        <h2>Application Management</h2>
+        <p>Review and manage applications received for your job postings.</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+<div class="application-count">
+    <h3>@Model.Count()</h3>
+    <span>Total Applications Received</span>
+</div>
+
+                foreach (var item in Model)
+                {
+<div class="application-card">
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="applicant-name">@item.Name</div>
+            <div class="job-title">@item.Jobtitle</div>
+        </div>
+
+        <div class="col-md-4 text-md-right">
+            <span class="status-badge">
+                @item.Application_status
+            </span>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="applicant-info">
+
+        <div>
+            <div class="info-label">Email Address</div>
+            <div class="info-value">@item.Email</div>
+        </div>
+
+        <div>
+            <div class="info-label">Phone Number</div>
+            <div class="info-value">@item.Phone</div>
+        </div>
+
+        <div>
+            <div class="info-label">Applied Date</div>
+            <div class="info-value">
+                @item.Applied_date
+            </div>
+        </div>
+
+        <div>
+            <div class="info-label">Qualification</div>
+            <div class="info-value">@item.Qualification</div>
+        </div>
+
+        <div>
+            <div class="info-label">Skills</div>
+            <div class="info-value">@item.Skills</div>
+        </div>
+
+        <div>
+            <div class="info-label">Application ID</div>
+            <div class="info-value">#@item.Application_id</div>
+        </div>
+
+    </div>
+
+    @if (!String.IsNullOrEmpty(item.Resume))
+    {
+<a href="@Url.Content(item.Resume)"
+   target="_blank"
+   class="resume-btn">
+    View Resume &#8599;
+</a>}
+
+</div>} }
+                            else
+                            {
+                <div class="empty-state">
+                    <h4>No Applications Yet</h4>
+                    <p>Applications submitted for your job postings will appear here.</p>
+                </div>}
+
+</div>
+
+@*<h2>Received Applications</h2>
+
+    <div class="container mt-4">
+
+        @if (Model != null && Model.Any())
+        {
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Applicant Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Job Title</th>
+                        <th>Qualification</th>
+                        <th>Skills</th>
+                        <th>Applied Date</th>
+                        <th>Resume</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Email</td>
+                            <td>@item.Phone</td>
+                            <td>@item.Jobtitle</td>
+                            <td>@item.Qualification</td>
+                            <td>@item.Skills</td>
+                            <td>@item.Applied_date</td>
+                            <td>
+                                <a href="@Url.Content(item.Resume)"
+                                   target="_blank">View Resume</a>
+                            </td>
+                            <td>@item.Application_status</td>
+                        </tr>
+               }
+                </tbody>
+            </table> }
+        else
+        {
+            <h4>No applications received yet.</h4>}
+
+    </div>*@

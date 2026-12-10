@@ -1,0 +1,152 @@
+﻿@model JobApplicationProject.Models.ApplicationClass
+@{
+    ViewBag.Title = "Apply for Job";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body 
+    {
+        background: #f4f6fb;
+    }
+
+    .application-container {
+        max-width: 750px;
+        margin: 50px auto;
+        padding: 0 15px;
+    }
+
+    .application-card {
+        background: white;
+        border-radius: 16px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    }
+
+    .application-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .application-header h2 {
+            color: #25345c;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .application-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+    .section-title {
+        color: #25345c;
+        font-size: 17px;
+        font-weight: 600;
+        margin: 25px 0 15px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 1px solid #dce1eb;
+        border-radius: 8px;
+        padding: 11px;
+        width: 100%;
+    }
+
+    .upload-box {
+        border: 2px dashed #aab7d3;
+        border-radius: 12px;
+        padding: 30px 20px;
+        text-align: center;
+        background: #f8faff;
+    }
+
+.upload-box p {
+    color: #777;
+    margin-top: 10px;
+    font-size: 13px;
+        }
+
+    .submit-btn {
+        width: 100%;
+        background: #3659a8;
+        color: white;
+        border: none;
+        padding: 13px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 25px;
+        cursor: pointer;
+    }
+
+     .submit-btn:hover {
+            background: #253f80;
+     }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        color: #3659a8;
+        text-decoration: none;
+    }
+
+    .error-message {
+        color: #dc3545;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="application-container">
+
+    <div class="application-card">
+
+        <div class="application-header">
+            <h2>Job Application</h2>
+            <p>You're one step closer to your next opportunity!</p>
+        </div>
+
+        @if (ViewBag.message != null)
+        {
+<div class="error-message">
+    @ViewBag.message
+</div>}
+
+        @using (Html.BeginForm("Application_click", "ApplyJob",
+            FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+<h4 class="section-title">Application Details</h4>
+
+                <div class="mb-3">
+                    <label class="form-label">Resume / CV</label>
+
+                    <div class="upload-box">
+                        <h5>Upload Your Resume</h5>
+                        <p>Choose your latest resume in PDF or Word format</p>
+
+                        <input type="file"
+                               name="file"
+                               class="form-control"
+                               accept=".pdf,.doc,.docx"
+                               required />
+                    </div>
+                </div>
+
+                                <button type="submit" class="submit-btn">
+                                    Submit Application
+                                </button>
+
+           <a href="@Url.Action("UserHome", "LoginPage")"
+           class="back-link">Back to Jobs</a>
+           }
+
+    </div>
+</div>
